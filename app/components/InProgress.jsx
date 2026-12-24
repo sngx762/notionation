@@ -1,5 +1,7 @@
 'use client'
 
+import ProjectLink from './ProjectLink.jsx'
+
 import { colorForId } from '../../lib/analytics.js'
 import { daysInclusive } from '../../lib/dates.js'
 
@@ -38,9 +40,9 @@ export default function InProgress({ data }) {
               return (
                 <li key={p.id} className="list-item">
                   <span className="dot" style={{ background: colorForId(p.id) }} />
-                  <a href={p.url} target="_blank" rel="noreferrer" className="list-link">
+                  <ProjectLink project={p} className="list-link">
                     {p.title}
-                  </a>
+                  </ProjectLink>
                   {dur > 0 && <span className="list-date">{dur}d</span>}
                 </li>
               )

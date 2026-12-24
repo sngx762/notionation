@@ -7,27 +7,29 @@ export default function Streak({ streak }) {
   const { current, longest, activeThisMonth, last7 } = streak
 
   return (
-    <section className="card streak-card">
-      <div className="streak-label">🔥 WORK STREAK</div>
-      <div className="streak-main">
-        <div className="streak-number">{current}</div>
-        <div className="streak-unit">{current === 1 ? 'day' : 'days'}</div>
+    <section className="card streak-card" aria-label="Activity based on scheduled dates">
+      <div>
+        <div className="streak-label">Current streak</div>
+        <strong>{current}</strong> {current === 1 ? 'day' : 'days'}
       </div>
-      <div className="streak-meta">
-        <span>Longest: <strong>{longest}</strong></span>
-        <span>Active this month: <strong>{activeThisMonth}</strong></span>
+      <div>
+        <div className="streak-label">Longest streak</div>
+        <strong>{longest}</strong> {longest === 1 ? 'day' : 'days'}
       </div>
-      <div className="streak-days">
-        {last7.map(d => (
-          <div key={d.date} className="streak-day">
-            <div className={`streak-cell ${d.active ? 'on' : 'off'}`} />
-            <div className="streak-day-label">{formatShort(d.date).split(' ')[1]}</div>
-          </div>
-        ))}
+      <div>
+        <div className="streak-label">This month</div>
+        <strong>{activeThisMonth}</strong> {activeThisMonth === 1 ? 'day' : 'days'}
       </div>
-      <p className="muted small" style={{ margin: 0 }}>
-        Approximate — calculated from project date ranges, not a daily log.
-      </p>
+      <div className="streak-week">
+        <div className="streak-label">Last 7 days · scheduled activity</div>
+        <div className="streak-days">
+          {last7.map(d => (
+            <span key={d.date} className={d.active ? 'on' : ''} title={formatShort(d.date)}>
+              {formatShort(d.date).split(' ')[1]}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

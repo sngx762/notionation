@@ -17,6 +17,7 @@ import {
 import { getTodayInTashkent } from '../../lib/dates.js'
 
 export default function Dashboard() {
+  const [demo, setDemo] = useState(false)
   const [projects, setProjects] = useState(null)
   const [error, setError] = useState(null)
   const [lastSync, setLastSync] = useState(null)
@@ -28,6 +29,7 @@ export default function Dashboard() {
       const res = await fetch('/api/projects', { cache: 'no-store' })
       const data = await res.json()
       if (!data.ok) throw new Error(data.error || 'Failed to load')
+      setDemo(data.demo)
       setProjects(data.projects)
       setError(null)
       setLastSync(data.fetchedAt)
@@ -57,6 +59,7 @@ export default function Dashboard() {
     <div className="app">
       <div className="container">
         <Header
+          demo={demo}
           connected={connected}
           lastSync={lastSync}
           onRefresh={load}
@@ -81,10 +84,10 @@ export default function Dashboard() {
               <TodayProjects data={todayProjects} />
 
               <div className="widget-grid">
+                <Activity projects={projects} />
                 <Deadlines deadlines={deadlines} />
                 <InProgress data={inProgress} />
                 <Backlog data={backlog} />
-                <Activity projects={projects} />
               </div>
 
               <ProjectCalendar projects={projects} />

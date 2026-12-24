@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getTodayInTashkent } from '../../lib/dates.js'
 
-export default function Header({ connected, lastSync, onRefresh, refreshing }) {
+export default function Header({ demo, connected, lastSync, onRefresh, refreshing }) {
   const [today, setToday] = useState('')
 
   useEffect(() => {
@@ -14,7 +14,10 @@ export default function Header({ connected, lastSync, onRefresh, refreshing }) {
     <header className="header">
       <div className="header-left">
         <div className="brand">
-          <span className="brand-dot" />
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="var(--accent)" />
+            <path d="M8 21V7l12 14V7" stroke="white" fill="none" strokeWidth="2.6" strokeLinejoin="round" />
+          </svg>
           <span className="brand-name">Notion Nation</span>
         </div>
         <div className="header-date">{today ? prettyDate(today) : ''}</div>
@@ -22,7 +25,7 @@ export default function Header({ connected, lastSync, onRefresh, refreshing }) {
       <div className="header-right">
         <div className={`conn ${connected ? 'conn-ok' : 'conn-err'}`}>
           <span className="conn-dot" />
-          {connected ? 'Notion connected' : 'Notion unavailable'}
+          {!connected ? 'Offline' : demo ? 'Demo workspace' : lastSync ? 'Notion connected' : 'Loading…'}
         </div>
         {lastSync && <div className="sync-time">Synced {timeAgo(lastSync)}</div>}
         <button className="btn" onClick={onRefresh} disabled={refreshing}>

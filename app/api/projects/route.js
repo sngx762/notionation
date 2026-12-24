@@ -1,17 +1,21 @@
 import { NextResponse } from 'next/server'
-import { fetchProjects } from '../../../lib/notion.js'
+import { demoProjects, useDemoData } from '../../../lib/demo.js'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 export async function GET() {
   try {
-    const projects = await fetchProjects()
+    const demo = useDemoData(process.env)
+    const projects = demo
+      ? demoProjects()
+      : await (await import('../../../lib/notion.js')).fetchProjects()
     return NextResponse.json({
       ok: true,
+      demo,
       projects,
       fetchedAt: new Date().toISOString()
-    })
+    }, { headers: { 'Cache-Control': 'private, no-store' } })
   } catch (err) {
     console.error('Notion API error:', err?.code || err?.message)
     const status =

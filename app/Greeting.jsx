@@ -28,7 +28,7 @@ export default function Greeting() {
     return (
       <div className="greeting">
         <h1 className="greeting-title">Good morning!</h1>
-        <p className="greeting-sub">Your personal morning briefing</p>
+        <p className="greeting-sub">Your projects and upcoming deadlines</p>
       </div>
     )
   }
@@ -65,7 +65,7 @@ export default function Greeting() {
           onClick={() => { setDraft(name); setEditing(true) }}
         >✎</button>
       </h1>
-      <p className="greeting-sub">Your personal morning briefing</p>
+      <p className="greeting-sub">Your projects and upcoming deadlines</p>
     </div>
   )
 }

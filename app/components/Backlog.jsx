@@ -1,5 +1,7 @@
 'use client'
 
+import ProjectLink from './ProjectLink.jsx'
+
 import { colorForId } from '../../lib/analytics.js'
 
 export default function Backlog({ data }) {
@@ -25,9 +27,9 @@ export default function Backlog({ data }) {
             {ideas.map(p => (
               <li key={p.id} className="list-item">
                 <span className="dot" style={{ background: colorForId(p.id) }} />
-                <a href={p.url} target="_blank" rel="noreferrer" className="list-link">
+                <ProjectLink project={p} className="list-link">
                   {p.title}
-                </a>
+                </ProjectLink>
                 {p.type && <span className="list-tag">{p.type}</span>}
               </li>
             ))}

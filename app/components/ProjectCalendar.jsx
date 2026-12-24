@@ -1,5 +1,7 @@
 'use client'
 
+import ProjectLink from './ProjectLink.jsx'
+
 import { useMemo, useState } from 'react'
 import { colorForId } from '../../lib/analytics.js'
 import {
@@ -184,12 +186,10 @@ function CalendarWeek({ week, projects, today, viewYear, viewMonth }) {
           const continuesRight = p.rangeEnd > weekEnd
           const dur = daysInclusive(p.rangeStart, p.rangeEnd)
           return (
-            <a
+            <ProjectLink
               key={p.id}
               className={`project-bar ${continuesLeft ? 'continues-left' : ''} ${continuesRight ? 'continues-right' : ''}`}
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
+              project={p}
               style={{
                 gridColumn: `${p.startCol + 1} / ${p.endCol + 2}`,
                 gridRow: p.lane + 2,
@@ -198,7 +198,7 @@ function CalendarWeek({ week, projects, today, viewYear, viewMonth }) {
               title={`${p.title} · ${p.statusRaw || p.status}\n${formatShort(p.rangeStart)} – ${formatShort(p.rangeEnd)} · ${dur}d`}
             >
               <span className="project-bar-title">{p.title}</span>
-            </a>
+            </ProjectLink>
           )
         })}
       </div>

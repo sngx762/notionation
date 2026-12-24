@@ -1,5 +1,7 @@
 'use client'
 
+import ProjectLink from './ProjectLink.jsx'
+
 import { colorForId } from '../../lib/analytics.js'
 import { formatShort } from '../../lib/dates.js'
 
@@ -23,9 +25,9 @@ export default function Deadlines({ deadlines }) {
           {deadlines.map(p => (
             <li key={p.id} className="list-item">
               <span className="dot" style={{ background: colorForId(p.id) }} />
-              <a href={p.url} target="_blank" rel="noreferrer" className="list-link">
+              <ProjectLink project={p} className="list-link">
                 {p.title}
-              </a>
+              </ProjectLink>
               <span className="list-date">{formatShort(p.deadline)}</span>
             </li>
           ))}
